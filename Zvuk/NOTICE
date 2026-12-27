@@ -1,0 +1,13 @@
+Zvuk — attribution and third-party notices
+
+Zvuk is a modified fork of Mochy Music by realidkroo:
+https://github.com/realidkroo/Mochy-Music
+
+Mochy Music is released under the GNU General Public License version 3.0.
+The original LICENSE file and attribution notices are retained in this project.
+
+Zvuk's logo file was supplied for this project as:
+assets/zvuk/LogoZconauricularesmorados.png
+
+This repository also contains third-party libraries, APIs, assets and modules.
+Their original notices and licenses must be preserved when distributing a build.
