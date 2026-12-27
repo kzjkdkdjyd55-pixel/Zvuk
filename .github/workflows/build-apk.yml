@@ -35,4 +35,4 @@ steps:
     uses: actions/upload-artifact@v4
     with:
       name: zvuk-debug-apk
-      path: Zvuk/app/build/outputs/apk/debug/*.apk
+      path: Zvuk/app/build/outputs/apk/debug/**/*.apk
