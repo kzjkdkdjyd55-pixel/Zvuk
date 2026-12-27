@@ -1,38 +1,38 @@
 name: Build Debug APK
 
 on:
-push:
-branches: [ "main" ]
-workflow_dispatch:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
 
 jobs:
-build:
-runs-on: ubuntu-latest
-defaults:
-  run:
-    working-directory: Zvuk
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Zvuk
 
-steps:
-  - name: Checkout code
-    uses: actions/checkout@v4
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-  - name: Set up JDK 21
-    uses: actions/setup-java@v4
-    with:
-      java-version: "21"
-      distribution: "temurin"
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: "21"
+          distribution: "temurin"
 
-  - name: Set up Android SDK
-    uses: android-actions/setup-android@v3
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
 
-  - name: Grant execute permission for gradlew
-    run: chmod +x ./gradlew
+      - name: Grant execute permission for gradlew
+        run: chmod +x ./gradlew
 
-  - name: Assemble debug APK
-    run: ./gradlew assembleDebug --no-daemon
+      - name: Assemble debug APK
+        run: ./gradlew assembleDebug --no-daemon
 
-  - name: Upload APK artifact
-    uses: actions/upload-artifact@v4
-    with:
-      name: zvuk-debug-apk
-      path: Zvuk/app/build/outputs/apk/debug/**/*.apk
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: zvuk-debug-apk
+          path: Zvuk/app/build/outputs/apk/**/*.apk
